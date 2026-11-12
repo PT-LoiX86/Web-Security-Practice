@@ -1,0 +1,166 @@
+/* ============================================================
+   App.css – SQL Injection Demo UI
+   ============================================================ */
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0f1117;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* ── App layout ───────────────────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Header ───────────────────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, #1a1f2e 0%, #16213e 100%);
+  border-bottom: 1px solid #2d3748;
+  padding: 1.2rem 2rem;
+}
+.header-content { display: flex; align-items: center; gap: 1rem; }
+.header-icon { font-size: 2.5rem; }
+.app-header h1 { font-size: 1.6rem; font-weight: 700; color: #90cdf4; }
+.app-header p  { font-size: 0.85rem; color: #718096; margin-top: 0.1rem; }
+
+/* ── Main ─────────────────────────────────────────────────── */
+.app-main { flex: 1; padding: 1.5rem 2rem; max-width: 1300px; margin: 0 auto; width: 100%; }
+
+/* ── Tab bar ──────────────────────────────────────────────── */
+.tab-bar { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+.tab-btn {
+  padding: 0.6rem 1.4rem;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+  background: #1a202c;
+  color: #a0aec0;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+.tab-btn:hover  { border-color: #4a5568; color: #e2e8f0; }
+.tab-btn.active { background: #2b6cb0; border-color: #3182ce; color: #fff; font-weight: 600; }
+
+/* ── Grid ─────────────────────────────────────────────────── */
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: #1a202c;
+  border: 1px solid #2d3748;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+/* ── Form ─────────────────────────────────────────────────── */
+.form-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: #90cdf4; }
+
+.mode-toggle { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.mode-btn {
+  flex: 1; padding: 0.5rem; border-radius: 8px; border: 2px solid transparent;
+  font-weight: 600; cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+}
+.mode-btn.vulnerable { background: #2d1515; color: #fc8181; border-color: #2d1515; }
+.mode-btn.vulnerable.active { border-color: #e53e3e; background: #3d1515; }
+.mode-btn.secured    { background: #152d1e; color: #68d391; border-color: #152d1e; }
+.mode-btn.secured.active    { border-color: #38a169; background: #15302a; }
+
+.mode-desc {
+  font-size: 0.82rem; padding: 0.5rem 0.8rem; border-radius: 6px;
+  margin-bottom: 1rem; border-left: 3px solid;
+}
+.mode-desc.vulnerable { background: #2d1515; color: #fc8181; border-color: #e53e3e; }
+.mode-desc.secured    { background: #152d1e; color: #68d391; border-color: #38a169; }
+
+.payload-shortcuts { margin-bottom: 1rem; }
+.shortcut-label { font-size: 0.78rem; color: #718096; margin-bottom: 0.4rem; }
+.shortcut-btn {
+  display: inline-block; margin: 0.25rem 0.25rem 0 0;
+  padding: 0.25rem 0.6rem; font-size: 0.75rem;
+  background: #2d3748; color: #a0aec0; border: 1px solid #4a5568;
+  border-radius: 4px; cursor: pointer; transition: all 0.15s;
+  font-family: monospace;
+}
+.shortcut-btn:hover { background: #4a5568; color: #e2e8f0; }
+
+.login-form { display: flex; flex-direction: column; gap: 0.75rem; }
+.field { display: flex; flex-direction: column; gap: 0.3rem; }
+.field label { font-size: 0.82rem; font-weight: 600; color: #a0aec0; }
+.field input {
+  padding: 0.6rem 0.8rem; border-radius: 6px;
+  border: 1px solid #2d3748; background: #0f1117;
+  color: #e2e8f0; font-size: 0.9rem; font-family: monospace;
+  transition: border-color 0.2s;
+}
+.field input:focus { outline: none; border-color: #3182ce; }
+
+.submit-btn {
+  padding: 0.7rem 1.2rem; border-radius: 8px; border: none;
+  background: linear-gradient(135deg, #2b6cb0, #2c5282);
+  color: #fff; font-weight: 700; font-size: 0.9rem;
+  cursor: pointer; transition: opacity 0.2s; margin-top: 0.25rem;
+}
+.submit-btn:hover:not(:disabled) { opacity: 0.85; }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Result Panel ─────────────────────────────────────────── */
+.result-wrapper {
+  height: 100%; border-radius: 12px; padding: 1.5rem;
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+.result-wrapper.empty   { align-items: center; justify-content: center; color: #718096; text-align: center; }
+.result-wrapper.loading { align-items: center; justify-content: center; color: #718096; text-align: center; }
+.result-wrapper.success { background: #1a202c; border: 1px solid #276749; }
+.result-wrapper.failure { background: #1a202c; border: 1px solid #c53030; }
+
+.empty-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.empty-hint { font-size: 0.8rem; color: #4a5568; margin-top: 0.3rem; }
+.spinner    { font-size: 2rem; }
+
+.result-title { font-size: 1rem; font-weight: 700; color: #90cdf4; }
+
+.status-row   { display: flex; gap: 0.5rem; align-items: center; }
+.badge        { padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+.badge-success { background: #276749; color: #68d391; }
+.badge-fail    { background: #742a2a; color: #fc8181; }
+.badge-code    { background: #2d3748; color: #a0aec0; }
+
+.result-message { font-size: 0.9rem; padding: 0.5rem; background: #2d3748; border-radius: 6px; }
+
+.result-section { display: flex; flex-direction: column; gap: 0.3rem; }
+.result-section label { font-size: 0.78rem; font-weight: 700; color: #718096; text-transform: uppercase; }
+
+.query-section { border: 1px solid #744210; background: #1a1200; border-radius: 8px; padding: 0.75rem; }
+.query-block   { font-size: 0.82rem; white-space: pre-wrap; word-break: break-all; color: #f6e05e; font-family: monospace; }
+.query-warning { font-size: 0.78rem; color: #ed8936; margin-top: 0.4rem; }
+
+.endpoint-code { font-size: 0.78rem; color: #76e4f7; word-break: break-all; font-family: monospace; }
+
+.json-block {
+  font-size: 0.8rem; white-space: pre-wrap; word-break: break-all;
+  background: #0f1117; border: 1px solid #2d3748; border-radius: 6px;
+  padding: 0.6rem; color: #68d391; font-family: monospace; max-height: 180px; overflow-y: auto;
+}
+
+.error-section  { border: 1px solid #c53030; background: #1a0000; border-radius: 8px; padding: 0.75rem; }
+.error-block    { font-size: 0.8rem; color: #fc8181; font-family: monospace; white-space: pre-wrap; }
+
+/* ── Payload reference box ────────────────────────────────── */
+.payload-box {
+  background: #1a202c; border: 1px solid #2d3748; border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+}
+.payload-box h3 { font-size: 0.95rem; font-weight: 700; color: #ed8936; margin-bottom: 0.75rem; }
+.payload-grid   { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.6rem; }
+.payload-item   { background: #0f1117; border: 1px solid #2d3748; border-radius: 6px; padding: 0.6rem 0.8rem; }
+.payload-label  { display: block; font-size: 0.72rem; color: #718096; margin-bottom: 0.2rem; }
+.payload-item code { font-size: 0.82rem; color: #f6e05e; word-break: break-all; }
+
