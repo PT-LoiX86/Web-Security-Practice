@@ -27,11 +27,9 @@ router.post('/login', async (req, res) => {
   const { username, password } = req.body;
 
   // ================================================================
-  // ❌ DÒNG LỖI – nối chuỗi trực tiếp, KHÔNG escape input
+  // ❌ DÒNG LỖI – nối chuỗi trực tiếp trên 1 dòng
   // ================================================================
-  const query = `SELECT * FROM users
-                 WHERE username = '${username}'
-                   AND password = '${password}'`;
+  const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;
   // ================================================================
 
   console.log('[VULNERABLE] Executing query:\n', query); // Log để demo rõ query bị inject

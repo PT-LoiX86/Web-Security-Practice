@@ -35,7 +35,18 @@ export default function ResultPanel({ result, loading }) {
         {result.statusCode && (
           <span className="badge badge-code">HTTP {result.statusCode}</span>
         )}
+        {typeof result.duration === 'number' && (
+          <span className={`badge ${result.duration >= 2000 ? 'badge-time-alert' : 'badge-time'}`}>
+            ⏱️ {result.duration} ms
+          </span>
+        )}
       </div>
+
+      {result.duration >= 2000 && (
+        <div className="time-alert-box">
+          ⚠️ <strong>Time-based Blind SQL Injection phát hiện:</strong> Database mất hơn <strong>{result.duration}ms (~{Math.round(result.duration/1000)}s)</strong> để phản hồi do hàm <code>pg_sleep()</code> được thực thi trên server!
+        </div>
+      )}
 
       {/* Message */}
       {result.message && (

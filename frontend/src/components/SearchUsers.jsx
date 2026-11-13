@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 const SEARCH_PAYLOADS = [
   { label: 'Normal search', search: 'alice' },
-  { label: "UNION dump users", search: "' UNION SELECT id,username,password FROM users--" },
-  { label: "UNION + 3 cols", search: "x' UNION SELECT id,username,email FROM users--" },
+  { label: "In-band: UNION dump users", search: "' UNION SELECT id,username,password FROM users--" },
+  { label: "Blind Time: pg_sleep(3s)", search: "x' OR (SELECT pg_sleep(3)) IS NULL --" },
 ]
 
 export default function SearchUsers({ onSubmit, loading }) {

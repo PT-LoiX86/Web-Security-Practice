@@ -132,6 +132,24 @@ body {
 .badge-success { background: #276749; color: #68d391; }
 .badge-fail    { background: #742a2a; color: #fc8181; }
 .badge-code    { background: #2d3748; color: #a0aec0; }
+.badge-time    { background: #234e52; color: #81e6d9; }
+.badge-time-alert { background: #7b341e; color: #fbd38d; border: 1px solid #dd6b20; animation: pulse 1.5s infinite; }
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.time-alert-box {
+  background: #2a1505;
+  border: 1px solid #dd6b20;
+  color: #fbd38d;
+  font-size: 0.85rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  line-height: 1.4;
+}
 
 .result-message { font-size: 0.9rem; padding: 0.5rem; background: #2d3748; border-radius: 6px; }
 

@@ -33,3 +33,9 @@ frontend/dist-ssr/
 *.sw?
 .DS_Store
 Thumbs.db
+
+# Slide prompts & AI drafts (Local only)
+FIGMA_SLIDE_PROMPTS.md
+*prompt*
+*PROMPT*
+
