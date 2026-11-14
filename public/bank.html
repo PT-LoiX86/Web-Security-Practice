@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bank</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            padding: 50px;
+        }
+
+        .card {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #ccc;
+        }
+
+        .balance {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .back {
+            margin-top: 20px;
+        }
+        .user-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.user {
+    color: #666;
+}
+
+.user-row form {
+    margin: 0;
+}
+
+.logout-btn,
+.reset-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.logout-btn {
+    background: #eee;
+}
+
+.reset-form {
+    margin-top: 8px;
+}
+
+.reset-btn {
+    width: 100%;
+    background: #eee;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="user-row">
+    <div class="user">
+        Logged in as:
+        <strong id="username">...</strong>
+    </div>
+
+    <form action="/logout" method="POST">
+        <button type="submit" class="logout-btn">Log Out</button>
+    </form>
+</div>
+<div class="user-row">
+    <div class="balance">
+        <span id="balance">...</span> VND
+    
+    </div>
+    <form action="/reset-balance" method="POST">
+        <button type="submit" class="logout-btn">
+            Reset Balance
+        </button>
+    </form>
+    
+</div>
+    <hr>
+
+<h3>Transfer Money</h3>
+
+<form id="transfer-form" action="/transfer" method="POST">
+    <input
+        type="number"
+        name="amount"
+        min="1"
+        required
+    >
+
+    <button type="submit">Transfer</button>
+</form>
+
+
+
+</div>
+
+
+<script>
+
+fetch("/me")
+    .then(response => {
+
+        if (!response.ok) {
+            window.location.href = "/login.html";
+            return null;
+        }
+
+        return response.json();
+
+    })
+    .then(data => {
+
+        if (!data) return;
+
+        document.getElementById("username").textContent =
+            data.username;
+
+        document.getElementById("balance").textContent =
+            data.balance.toLocaleString();
+
+
+        if (data.csrfToken) {
+
+            const form =
+                document.querySelector("#transfer-form");
+
+            const input =
+                document.createElement("input");
+
+            input.type = "hidden";
+            input.name = "csrfToken";
+            input.value = data.csrfToken;
+
+            form.appendChild(input);
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
