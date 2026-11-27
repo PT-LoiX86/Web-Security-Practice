@@ -1,0 +1,70 @@
+﻿diff --git a/v1-vulnerable/frontend/src/App.jsx b/v2-secured/frontend/src/App.jsx
+index 7e4e0e1..1d5b987 100644
+--- a/v1-vulnerable/frontend/src/App.jsx
++++ b/v2-secured/frontend/src/App.jsx
+@@ -1,6 +1,6 @@
+ import { useEffect, useState } from 'react';
+ 
+-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
++const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5002';
+ const SAMPLE_XSS_PAYLOAD = "<img src=x onerror=alert('XSS')>";
+ 
+ function generateSessionToken() {
+@@ -66,15 +66,15 @@ export default function App() {
+ 
+   return (
+     <main className="container">
+-      <div className="banner banner-vulnerable">
+-        <strong>Version 1 — Unprotected (Vulnerable to Stored XSS):</strong>{' '}
+-        Comments are stored without sanitization and rendered with{' '}
+-        <code>dangerouslySetInnerHTML</code>.
++      <div className="banner banner-secured">
++        <strong>Version 2 — Secured (XSS Protected):</strong> Inputs are
++        sanitized on the backend with DOMPurify and safely auto-escaped by
++        React&apos;s default JSX rendering.
+       </div>
+ 
+       <h1>Comment Board</h1>
+       <p className="subtitle">
+-        Stored XSS Simulation — Educational &amp; Security Testing Demo
++        Stored XSS Prevention — Patched Version (Defense-in-Depth)
+       </p>
+       <p className="subtitle" style={{ fontSize: '0.85rem', marginTop: '-1rem' }}>
+         Đang đăng nhập: <strong>Victim</strong> (<code>session_id</code> đã lưu trong Cookie)
+@@ -86,7 +86,7 @@ export default function App() {
+           id="comment-input"
+           value={content}
+           onChange={(e) => setContent(e.target.value)}
+-          placeholder="Write a comment... (Try <img src=x onerror=alert('XSS')>)"
++          placeholder="Write a comment... (XSS payloads will be sanitized/escaped)"
+           required
+         />
+         <div className="form-actions">
+@@ -98,7 +98,7 @@ export default function App() {
+             type="button"
+             onClick={() => setContent(SAMPLE_XSS_PAYLOAD)}
+           >
+-            Insert Sample XSS Payload
++            Test XSS Payload
+           </button>
+         </div>
+       </form>
+@@ -116,12 +116,12 @@ export default function App() {
+                 <div className="comment-meta">
+                   #{comment.id} • {new Date(comment.created_at).toLocaleString()}
+                 </div>
+-                {/* VULNERABILITY: Rendering raw HTML from the database via dangerouslySetInnerHTML
+-                    allows any stored JavaScript payload (e.g., onerror handlers) to execute in the browser. */}
+-                <div
+-                  className="comment-content"
+-                  dangerouslySetInnerHTML={{ __html: comment.content }}
+-                />
++                {/* SECURITY PATCH (Frontend Output Encoding):
++                    Removed dangerouslySetInnerHTML and replaced it with React's default JSX
++                    interpolation ({comment.content}). React automatically escapes special HTML
++                    characters (<, >, &, ", ') into safe text entities before inserting into the DOM,
++                    preventing any residual HTML/JavaScript from executing even if already in the DB. */}
++                <div className="comment-content">{comment.content}</div>
+               </article>
+             ))}
+           </div>

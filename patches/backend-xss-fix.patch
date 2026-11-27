@@ -1,0 +1,65 @@
+﻿diff --git a/v1-vulnerable/backend/server.js b/v2-secured/backend/server.js
+index 633ae3f..b72e9ec 100644
+--- a/v1-vulnerable/backend/server.js
++++ b/v2-secured/backend/server.js
+@@ -2,9 +2,15 @@ require('dotenv').config();
+ const express = require('express');
+ const cors = require('cors');
+ const { createClient } = require('@supabase/supabase-js');
++const { JSDOM } = require('jsdom');
++const createDOMPurify = require('dompurify');
++
++// Initialize DOMPurify with a virtual DOM window from jsdom so it can run in Node.js.
++const window = new JSDOM('').window;
++const DOMPurify = createDOMPurify(window);
+ 
+ const app = express();
+-const PORT = process.env.PORT || 5001;
++const PORT = process.env.PORT || 5002;
+ 
+ app.use(cors());
+ app.use(express.json());
+@@ -41,7 +47,7 @@ app.get('/api/comments', async (req, res) => {
+   return res.json(data);
+ });
+ 
+-// POST /api/comments - VULNERABLE: Saves raw user input directly to Supabase without sanitization
++// POST /api/comments - SECURED: Sanitizes user input before saving to Supabase
+ app.post('/api/comments', async (req, res) => {
+   if (!supabase) {
+     return res
+@@ -55,11 +61,24 @@ app.post('/api/comments', async (req, res) => {
+     return res.status(400).json({ error: 'Comment content is required.' });
+   }
+ 
+-  // VULNERABILITY: No input sanitization or validation against HTML/JS payloads.
+-  // Malicious scripts (e.g., <img src=x onerror=alert('XSS')>) are stored verbatim.
++  // SECURITY PATCH (Backend Input Sanitization):
++  // DOMPurify parses the input and strips all HTML tags and event-handler attributes
++  // (e.g., <script>, <img onerror=...>, javascript: URIs) when ALLOWED_TAGS is [].
++  // This prevents malicious executable payloads from ever being persisted in the database.
++  const sanitizedContent = DOMPurify.sanitize(content, {
++    ALLOWED_TAGS: [],
++    ALLOWED_ATTR: [],
++  }).trim();
++
++  if (!sanitizedContent) {
++    return res.status(400).json({
++      error: 'Comment content was empty or contained only disallowed HTML/scripts.',
++    });
++  }
++
+   const { data, error } = await supabase
+     .from('comments')
+-    .insert([{ content }])
++    .insert([{ content: sanitizedContent }])
+     .select('id, content, created_at')
+     .single();
+ 
+@@ -71,5 +90,5 @@ app.post('/api/comments', async (req, res) => {
+ });
+ 
+ app.listen(PORT, () => {
+-  console.log(`[v1-vulnerable] Backend server running on http://localhost:${PORT}`);
++  console.log(`[v2-secured] Backend server running on http://localhost:${PORT}`);
+ });
