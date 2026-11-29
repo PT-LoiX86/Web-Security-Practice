@@ -1,6 +1,6 @@
 # CSRF Demo
 
-Simple CSRF vulnerable and patched bank demo using Node.js, Express, SQLite and HTTPS.
+CSRF vulnerable and patched bank demo using Node.js, Express, SQLite and HTTPS.
 
 ## Requirements
 
@@ -8,11 +8,7 @@ Simple CSRF vulnerable and patched bank demo using Node.js, Express, SQLite and 
 - npm
 - mkcert
 
-Install dependencies:
-
-```bash
-npm install
-```
+Install dependencies with npm install
 
 ## 1. `/etc/hosts`
 
@@ -94,4 +90,3 @@ https://attack.test:4000
 - `server_patch.js` is the protected version.
 - `bank.db` is created automatically.
 - `/etc/hosts` and SSL certificates must be configured locally.
-- SSL certificates should not be committed to Git.
