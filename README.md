@@ -63,7 +63,7 @@ node server_unpatch.js
 Start the patched bank:
 
 ```bash
-node server_patch.js
+node server_patched.js
 ```
 
 Start the attack server:
@@ -87,6 +87,6 @@ https://attack.test:4000
 ## Notes
 
 - `server_unpatch.js` is the vulnerable version.
-- `server_patch.js` is the protected version.
+- `server_patched.js` is the protected version.
 - `bank.db` is created automatically.
 - `/etc/hosts` and SSL certificates must be configured locally.
