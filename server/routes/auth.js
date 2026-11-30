@@ -5,8 +5,6 @@ import { pool } from "../db/index.js";
 
 const router = express.Router();
 const BCRYPT_ROUNDS = 10;
-const MAX_FAILED_ATTEMPTS = 5;
-const LOCKOUT_MINUTES = 15;
 
 function signToken(account) {
   return jwt.sign(
@@ -71,7 +69,7 @@ router.post("/login", async (req, res) => {
 
   try {
     const result = await pool.query(
-      `SELECT id, username, email, password_hash, failed_attempts, locked_until
+      `SELECT id, username, email, password_hash
        FROM account
        WHERE username = $1 OR email = $1`,
       [username.trim()],
@@ -86,50 +84,15 @@ router.post("/login", async (req, res) => {
     }
 
     const account = result.rows[0];
-
-    // Per-account lockout (defeats vertical brute-force, bypassed by horizontal spray)
-    if (account.locked_until && new Date(account.locked_until) > new Date()) {
-      console.log(
-        `[LOCKOUT] Blocked login for locked account: "${account.username}"`,
-      );
-      return res.status(423).json({
-        message: `Account locked due to ${MAX_FAILED_ATTEMPTS} failed attempts. Try again later.`,
-      });
-    }
-
     const passwordValid = await bcrypt.compare(password, account.password_hash);
 
+    // VULNERABILITY 2: No per-account lockout & specific error confirms valid username
     if (!passwordValid) {
-      const nextAttempts = account.failed_attempts + 1;
-      const shouldLock = nextAttempts >= MAX_FAILED_ATTEMPTS;
-
-      await pool.query(
-        `UPDATE account
-         SET failed_attempts = $1,
-             locked_until = CASE WHEN $2 THEN NOW() + ($3 || ' minutes')::INTERVAL ELSE NULL END
-         WHERE id = $4`,
-        [nextAttempts, shouldLock, LOCKOUT_MINUTES, account.id],
+      console.log(
+        `[AUTH] Failed login (Incorrect password) for "${account.username}" from ${req.effectiveClientIp}`,
       );
-
-      if (shouldLock) {
-        console.log(
-          `[LOCKOUT] Account "${account.username}" LOCKED after ${nextAttempts} failed attempts`,
-        );
-      } else {
-        console.log(
-          `[AUTH] Failed login (Incorrect password) for "${account.username}" (${nextAttempts}/${MAX_FAILED_ATTEMPTS}) from ${req.effectiveClientIp}`,
-        );
-      }
-
-      // VULNERABILITY 2: Specific error confirms valid username with wrong password
       return res.status(401).json({ message: "Incorrect password" });
     }
-
-    // Reset failed attempts on valid login
-    await pool.query(
-      `UPDATE account SET failed_attempts = 0, locked_until = NULL WHERE id = $1`,
-      [account.id],
-    );
 
     // VULNERABILITY 3: No IP rate limit & no new-IP MFA verification
     console.log(

@@ -360,8 +360,7 @@ export default function App() {
             </div>
             <div className="profile-row">
               <strong>Active Effective IP:</strong>{" "}
-              <code>{profileData.currentIp}</code> (Real:{" "}
-              <code>{profileData.realIp}</code>)
+              <code>{profileData.currentIp}</code>
             </div>
             <div className="profile-row">
               <strong>Trusted Known IPs:</strong>{" "}
