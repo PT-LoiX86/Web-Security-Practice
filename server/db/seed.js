@@ -19,7 +19,7 @@ const SEED_USERS = [
   {
     username: "alice",
     tag: "alice",
-    password: "qwerty2026!", // Weak common password
+    password: "qwerty2026@", // Weak common password
     knownIps: ["192.168.1.10"],
     fullName: "Alice Nguyen",
     roleTitle: "Product Designer",
@@ -28,7 +28,7 @@ const SEED_USERS = [
   {
     username: "bob",
     tag: "bob",
-    password: "admin123", // Weak common password
+    password: "admin123@", // Weak common password
     knownIps: ["192.168.1.11"],
     fullName: "Bob Tran",
     roleTitle: "Backend Engineer",
@@ -37,7 +37,7 @@ const SEED_USERS = [
   {
     username: "charlie",
     tag: "charlie",
-    password: "password2026!", // Weak common password
+    password: "password2026@", // Weak common password
     knownIps: ["192.168.1.12"],
     fullName: "Charlie Le",
     roleTitle: "QA Specialist",

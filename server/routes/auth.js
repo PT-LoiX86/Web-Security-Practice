@@ -206,16 +206,23 @@ router.post("/login", ipLoginRateLimiter, async (req, res) => {
       [account.id, otpHashed, req.effectiveClientIp, OTP_TTL_MINUTES],
     );
 
-    await sendMfaOtpEmail({
+    sendMfaOtpEmail({
       toEmail: account.email,
       username: account.username,
       otpCode,
       clientIp: req.effectiveClientIp,
-    });
-
-    console.log(
-      `[MFA] Strange IP (${req.effectiveClientIp}) detected for "${account.username}". Hashed OTP stored & emailed to ${account.email}`,
-    );
+    })
+      .then(() => {
+        console.log(
+          `[MFA] Strange IP (${req.effectiveClientIp}) detected for "${account.username}". Hashed OTP stored & emailed to ${account.email}`,
+        );
+      })
+      .catch((mailErr) => {
+        console.error(
+          `[MFA-MAIL-ERROR] Failed to email OTP to ${account.email}:`,
+          mailErr.message,
+        );
+      });
 
     return res.status(202).json({
       mfaRequired: true,

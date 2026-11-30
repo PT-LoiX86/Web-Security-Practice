@@ -11,6 +11,10 @@ const hasSmtpCredentials =
 const transporter = hasSmtpCredentials
   ? nodemailer.createTransport({
       service: "gmail",
+      family: 4,
+      connectionTimeout: 4000,
+      greetingTimeout: 4000,
+      socketTimeout: 5000,
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
