@@ -1,0 +1,16 @@
+{
+  "identifiers": [
+    "alice",
+    "bob",
+    "charlie",
+    "david",
+    "eve",
+    "unknown1"
+  ],
+  "passwords": [
+    "admin123@",
+    "password123@",
+    "qwerty2026@"
+  ],
+  "updatedAt": "2026-11-30T03:00:40.514Z"
+}

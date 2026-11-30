@@ -1,0 +1,326 @@
+[
+  {
+    "id": "90bef084-c4b7-4e05-a0a7-9efd533259f1",
+    "scenarioId": "horizontal",
+    "scenarioName": "Horizontal password spray",
+    "ipProfile": "Rotating RFC 5737 pool (192.0.2.10–.18)",
+    "startedAt": "2026-11-30T04:11:33.220Z",
+    "finishedAt": "2026-11-30T04:11:38.795Z",
+    "attemptCount": 16,
+    "summary": {
+      "accepted": 0,
+      "mfa": 1,
+      "rateLimited": 2,
+      "locked": 0,
+      "rejected": 13
+    },
+    "outcomes": [
+      {
+        "username": "alice",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 429,
+        "outcome": "Rate limited",
+        "message": "Too many login requests from this IP address. Please wait 1 minute and try again.",
+        "at": "2026-11-30T04:11:33.220Z"
+      },
+      {
+        "username": "bob",
+        "simulatedIp": "192.0.2.11",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 429,
+        "outcome": "MFA challenge",
+        "message": "A verification code was already sent recently. Please wait 60 seconds before retrying.",
+        "at": "2026-11-30T04:11:33.613Z"
+      },
+      {
+        "username": "charlie",
+        "simulatedIp": "192.0.2.12",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:33.954Z"
+      },
+      {
+        "username": "david",
+        "simulatedIp": "192.0.2.13",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:34.333Z"
+      },
+      {
+        "username": "eve",
+        "simulatedIp": "192.0.2.14",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:34.700Z"
+      },
+      {
+        "username": "unknown1",
+        "simulatedIp": "192.0.2.15",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:35.035Z"
+      },
+      {
+        "username": "alice",
+        "simulatedIp": "192.0.2.16",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:35.408Z"
+      },
+      {
+        "username": "charlie",
+        "simulatedIp": "192.0.2.17",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:35.755Z"
+      },
+      {
+        "username": "david",
+        "simulatedIp": "192.0.2.18",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:36.205Z"
+      },
+      {
+        "username": "eve",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": 429,
+        "outcome": "Rate limited",
+        "message": "Too many login requests from this IP address. Please wait 1 minute and try again.",
+        "at": "2026-11-30T04:11:36.459Z"
+      },
+      {
+        "username": "unknown1",
+        "simulatedIp": "192.0.2.11",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:36.816Z"
+      },
+      {
+        "username": "alice",
+        "simulatedIp": "192.0.2.12",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:37.177Z"
+      },
+      {
+        "username": "charlie",
+        "simulatedIp": "192.0.2.13",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:37.516Z"
+      },
+      {
+        "username": "david",
+        "simulatedIp": "192.0.2.14",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:37.857Z"
+      },
+      {
+        "username": "eve",
+        "simulatedIp": "192.0.2.15",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:38.197Z"
+      },
+      {
+        "username": "unknown1",
+        "simulatedIp": "192.0.2.16",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:38.545Z"
+      }
+    ]
+  },
+  {
+    "id": "515ce65c-12c3-43f7-bb84-b22a99cf2e1e",
+    "scenarioId": "horizontal",
+    "scenarioName": "Horizontal password spray",
+    "ipProfile": "Single simulated source (192.0.2.10)",
+    "startedAt": "2026-11-30T04:11:21.818Z",
+    "finishedAt": "2026-11-30T04:11:24.695Z",
+    "attemptCount": 9,
+    "summary": {
+      "accepted": 0,
+      "mfa": 1,
+      "rateLimited": 1,
+      "locked": 0,
+      "rejected": 7
+    },
+    "outcomes": [
+      {
+        "username": "alice",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:21.818Z"
+      },
+      {
+        "username": "bob",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 202,
+        "outcome": "MFA challenge",
+        "message": "Unrecognized IP address detected. Enter the 6-digit verification code sent to your email. (OTP dispatched to de***@gmail.com)",
+        "at": "2026-11-30T04:11:22.191Z"
+      },
+      {
+        "username": "charlie",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:22.545Z"
+      },
+      {
+        "username": "david",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:22.898Z"
+      },
+      {
+        "username": "eve",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:23.247Z"
+      },
+      {
+        "username": "unknown1",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 1 (admin123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:23.674Z"
+      },
+      {
+        "username": "alice",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:24.063Z"
+      },
+      {
+        "username": "charlie",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": 401,
+        "outcome": "Credentials rejected",
+        "message": "Incorrect login credentials",
+        "at": "2026-11-30T04:11:24.436Z"
+      },
+      {
+        "username": "david",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": 429,
+        "outcome": "Rate limited",
+        "message": "Too many login requests from this IP address. Please wait 1 minute and try again.",
+        "at": "2026-11-30T04:11:24.693Z"
+      },
+      {
+        "username": "eve",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": null,
+        "outcome": "Skipped (source rate-limited)",
+        "message": "Halted remaining probes from this IP after HTTP 429.",
+        "at": "2026-11-30T04:11:24.694Z"
+      },
+      {
+        "username": "unknown1",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 2 (password123@)",
+        "httpStatus": null,
+        "outcome": "Skipped (source rate-limited)",
+        "message": "Halted remaining probes from this IP after HTTP 429.",
+        "at": "2026-11-30T04:11:24.694Z"
+      },
+      {
+        "username": "alice",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": null,
+        "outcome": "Skipped (source rate-limited)",
+        "message": "Halted remaining probes from this IP after HTTP 429.",
+        "at": "2026-11-30T04:11:24.694Z"
+      },
+      {
+        "username": "charlie",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": null,
+        "outcome": "Skipped (source rate-limited)",
+        "message": "Halted remaining probes from this IP after HTTP 429.",
+        "at": "2026-11-30T04:11:24.694Z"
+      },
+      {
+        "username": "david",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": null,
+        "outcome": "Skipped (source rate-limited)",
+        "message": "Halted remaining probes from this IP after HTTP 429.",
+        "at": "2026-11-30T04:11:24.694Z"
+      },
+      {
+        "username": "eve",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": null,
+        "outcome": "Skipped (source rate-limited)",
+        "message": "Halted remaining probes from this IP after HTTP 429.",
+        "at": "2026-11-30T04:11:24.694Z"
+      },
+      {
+        "username": "unknown1",
+        "simulatedIp": "192.0.2.10",
+        "phase": "Round 3 (qwerty2026@)",
+        "httpStatus": null,
+        "outcome": "Skipped (source rate-limited)",
+        "message": "Halted remaining probes from this IP after HTTP 429.",
+        "at": "2026-11-30T04:11:24.694Z"
+      }
+    ]
+  }
+]
